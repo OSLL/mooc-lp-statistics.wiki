@@ -10,7 +10,7 @@ vagrant plugin install vagrant-docker</pre>
 
 ## Развертывание
 
-<pre>cd <repo_root>
+<pre>cd _repo_root_
 vagrant up --provider=docker</pre>
 
 ## Использование
