@@ -38,23 +38,27 @@ Cинтаксис: **db.имя_коллекции.aggregate(pipeline, options)**
 Пример:
 
     db.collect.aggregate(
-    [
-      {
-      "$match": { "Event": {"$in": events}, "Time": {"$gte": date_from, "$lte": date_to} }
-      },
-      {
-      "$group": 
-         { 
-         "_id": {
-                "year": {"$year": "$Time"},
-                "month": {"$month": "$Time"},
-                "day": {"$dayOfMonth": "$Time"},
-                "hour": {"$hour": "$Time"},
-                "Event": "$Event"
+    [       
+        {
+            "$match": {
+                "Event": {"$in": events},
+                "Time": {"$gte": date_from, "$lte": date_to}
+             }
+        },
+        {
+            "$group": { 
+                "_id": {
+                    "year": {"$year": "$Time"},
+                    "month": {"$month": "$Time"},
+                    "day": {"$dayOfMonth": "$Time"},
+                    "hour": {"$hour": "$Time"},
+                    "Event": "$Event"
                 },
-         "count": {"$sum": 1}
-         }
-      }
+                "count": {"$sum": 1}
+            }
+        }
+   ]
+)
 В этом примере используются два конвейера
 * $match - фильтрует документы по полю "Event" и "Time", 
 * $group объединяет полученные документы в поля: year, month, day, hour, Event, которые устанавливаются как ключ ("_id"), выражение $sum вычисляет количество записей по ключу.
